@@ -1,122 +1,108 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState, useEffect } from 'react';
+import Form from './components/Form';
+import TodoList from './components/TodoList';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem('todos');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const [statusFilter, setStatusFilter] = useState('todas');
+  const [categoryFilter, setCategoryFilter] = useState('todas');
+  const [timeFilter, setTimeFilter] = useState('todas');
+  const [filteredTodos, setFilteredTodos] = useState([]);
+
+  useEffect(() => {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }, [todos]);
+
+  useEffect(() => {
+    let result = [...todos];
+
+    if (statusFilter === 'completadas') result = result.filter(t => t.completed);
+    if (statusFilter === 'incompletas') result = result.filter(t => !t.completed);
+
+    if (categoryFilter !== 'todas') result = result.filter(t => t.category === categoryFilter);
+
+    const ahora = new Date();
+    if (timeFilter === 'ultimo-mes') {
+      const unMesAtras = new Date();
+      unMesAtras.setMonth(ahora.getMonth() - 1);
+      result = result.filter(t => new Date(t.createdAt) >= unMesAtras);
+    } else if (timeFilter === 'ultimos-6-meses') {
+      const seisMesesAtras = new Date();
+      seisMesesAtras.setMonth(ahora.getMonth() - 6);
+      result = result.filter(t => new Date(t.createdAt) >= seisMesesAtras);
+    } else if (timeFilter === 'futuros-vencimientos') {
+      result = result.filter(t => t.dueDate && new Date(t.dueDate) >= ahora);
+    }
+
+    setFilteredTodos(result);
+  }, [todos, statusFilter, categoryFilter, timeFilter]);
+
+  // Pequeñas métricas para el Dashboard
+  const totalTareas = filteredTodos.length;
+  const completadas = filteredTodos.filter(t => t.completed).length;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="container-fluid px-5 py-4">
+      <h1 className="text-center mb-5 fw-bold neon-text text-uppercase tracking-wider">
+        // SYSTEM_TODO_DASHBOARD_v1.0
+      </h1>
 
-      <div className="ticks"></div>
+      {/* Sistema de dos mitades */}
+      <div className="row g-4">
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        {/* MITAD IZQUIERDA: Formulario grande y controles */}
+        <div className="col-md-6">
+          <div className="retro-panel">
+            <h3 className="neon-text mb-4"><i className="fas fa-terminal me-2"></i>ENTRADA_DE_DATOS</h3>
+            <Form
+              todos={todos}
+              setTodos={setTodos}
+              statusFilter={statusFilter}
+              setStatusFilter={setStatusFilter}
+              categoryFilter={categoryFilter}
+              setCategoryFilter={setCategoryFilter}
+              timeFilter={timeFilter}
+              setTimeFilter={setTimeFilter}
+            />
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* MITAD DERECHA: Dashboard y Lista de Tareas */}
+        <div className="col-md-6">
+          <div className="retro-panel retro-panel-magenta h-100">
+            <h3 className="neon-text-magenta mb-4"><i className="fas fa-chart-bar me-2"></i>MONITOR_LOGICO</h3>
+
+            {/* MINI DASHBOARD INDICADORES */}
+            <div className="row g-2 mb-4 text-center">
+              <div className="col-6">
+                <div className="p-2 border border-secondary bg-dark rounded">
+                  <div className="small text-muted">VISTA_ACTUAL</div>
+                  <div className="fs-4 fw-bold text-info">{totalTareas}</div>
+                </div>
+              </div>
+              <div className="col-6">
+                <div className="p-2 border border-secondary bg-dark rounded">
+                  <div className="small text-muted">COMPLETADAS</div>
+                  <div className="fs-4 fw-bold text-success">{completadas}</div>
+                </div>
+              </div>
+            </div>
+
+            <TodoList
+              todos={todos}
+              setTodos={setTodos}
+              filteredTodos={filteredTodos}
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
