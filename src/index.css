@@ -4,18 +4,63 @@
   --bg-color: #050609;
   --panel-bg: #0b0d16;
   --neon-cyan: #00f0ff;
-  --neon-magenta: #ff0055;
+  --neon-magenta: #5742dc;
   --text-color: #d1f7ff;
 }
 
+/* 🧬 FONDO DINÁMICO REGENERATIVO - ESTILO TERMINAL */
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: 'Share Tech Mono', monospace;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* Capa 1: Rejilla base + Capa 2: Punto focal de luz (Respiración analógica) */
   background-image:
-    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-  background-size: 25px 25px;
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(87, 66, 220, 0.06), transparent 70%);
+  background-size: 25px 25px, 25px 25px, 200% 200%;
+
+  /* Animación armónica de pulso y movimiento */
+  animation: cyberPulse 12s ease-in-out infinite alternate;
+}
+
+/* Filtro Bliss/Blur translúcido para suavizar el barrido */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 4px;
+  z-index: 9999;
+  opacity: 0.6;
+  pointer-events: none;
+  backdrop-filter: blur(0.3px);
+  /* Suavizado sutil de líneas */
+}
+
+/* Animación matemática que hace y deshace el fondo suavemente */
+@keyframes cyberPulse {
+  0% {
+    background-position: 0px 0px, 0px 0px, 30% 30%;
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    background-position: 25px 25px, 25px 25px, 70% 70%;
+    opacity: 0.9;
+  }
 }
 
 /* Paneles principales */
