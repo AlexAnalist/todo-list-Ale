@@ -27,6 +27,7 @@ function TodoList({
                         <option value="trabajo">💼 CATEGORÍA: TRABAJO</option>
                         <option value="universidad">🎓 CATEGORÍA: UNIVERSIDAD</option>
                         <option value="vida social">🎉 CATEGORÍA: VIDA SOCIAL</option>
+                        <option value="personal">🧬 PERSONAL</option>
                     </select>
 
                     <select className="form-select form-select-sm retro-select" value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)}>

@@ -148,3 +148,86 @@ body::before {
   color: var(--neon-magenta);
   background: transparent;
 }
+
+/* CONTAINER DE LA ANIMACIÓN (Cubre toda la pantalla) */
+.hyperdrive-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 6, 9, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* LA NAVE CYBERPUNK (< ▲ >) */
+.space-ship {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.5rem;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 15px var(--neon-cyan);
+  animation: hyperJump 1.2s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+/* EFECTO ESTRELLA / PROPULSIÓN */
+.space-ship::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 40px 10px #fff, 0 0 100px 30px var(--neon-cyan);
+  opacity: 0;
+  animation: flash 1.2s ease-in-out forwards;
+}
+
+/* KEYFRAMES: Salto al hiperespacio estilo Star Wars */
+@keyframes hyperJump {
+  0% {
+    transform: scale(1) translate3d(0, 400px, 0);
+    filter: blur(0px);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.2) translate3d(0, 200px, 0);
+  }
+
+  60% {
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: blur(1px);
+  }
+
+  100% {
+    /* Se estira verticalmente, se encoge y se pierde en el centro exacto */
+    transform: scaleX(0.1) scaleY(5) translate3d(0, -1000px, 0);
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+
+  0%,
+  50% {
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
