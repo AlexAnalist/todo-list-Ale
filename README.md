@@ -16,7 +16,7 @@ El proyecto fue desarrollado bajo los lineamientos del Trabajo Práctico Final (
 
 ---
 
-## ⚙️ Funcionamiento y Características Core
+## ⚙️ Funcionamiento y Características 
 
 El dashboard centraliza la gestión de procesos mediante una arquitectura limpia y reactiva:
 
