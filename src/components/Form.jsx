@@ -82,7 +82,7 @@ function Form({ todos, setTodos }) {
             <form onSubmit={handleSubmit} className="d-flex flex-column gap-4">
                 {/* 1. TÍTULO DE LA TAREA */}
                 <div className="d-flex flex-column gap-2">
-                    <label className="text-muted small fw-bold">// TÍTULO_DE_ACTIVIDAD</label>
+                    <label className="text-muted small fw-bold">// TÍTULO_</label>
                     <input
                         type="text"
                         className="form-control retro-input"
@@ -95,7 +95,7 @@ function Form({ todos, setTodos }) {
 
                 {/* Descripción */}
                 <div className="d-flex flex-column gap-2">
-                    <label className="text-muted small fw-bold">// DESCRIPCIÓN_DE_ACTIVIDAD</label>
+                    <label className="text-muted small fw-bold">// DESCRIPCIÓN_</label>
                     <textarea
                         rows="4"
                         className="form-control retro-input"
@@ -107,7 +107,7 @@ function Form({ todos, setTodos }) {
 
                 {/* Categoría */}
                 <div className="d-flex flex-column gap-2">
-                    <label className="text-muted small fw-bold">// CATEGORÍA</label>
+                    <label className="text-muted small fw-bold">// CATEGORÍA_</label>
                     <select className="form-select retro-select" value={category} onChange={(e) => setCategory(e.target.value)}>
                         <option value="trabajo">💼 TRABAJO</option>
                         <option value="universidad">🎓 UNIVERSIDAD</option>
@@ -118,7 +118,7 @@ function Form({ todos, setTodos }) {
 
                 {/* Vencimiento */}
                 <div className="d-flex flex-column gap-2">
-                    <label className="text-muted small fw-bold">// VENCIMIENTO</label>
+                    <label className="text-muted small fw-bold">// VENCIMIENTO_</label>
                     <input type="date" className="form-control retro-input" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
                 </div>
 
