@@ -17,7 +17,7 @@ function TodoList({
                 <div className="col-8 d-flex flex-column gap-2">
                     <label className="text-muted small fw-bold">// PARÁMETROS_DE_FILTRADO</label>
                     <select className="form-select form-select-sm retro-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-                        <option value="todas">🔄 ESTADO: TODAS</option>
+                        <option value="todas">💻 ESTADO: TODAS</option>
                         <option value="completadas">✅ ESTADO: COMPLETADAS</option>
                         <option value="incompletas">❌ ESTADO: INCOMPLETAS</option>
                     </select>
@@ -27,14 +27,14 @@ function TodoList({
                         <option value="trabajo">💼 CATEGORÍA: TRABAJO</option>
                         <option value="universidad">🎓 CATEGORÍA: UNIVERSIDAD</option>
                         <option value="vida social">🎉 CATEGORÍA: VIDA SOCIAL</option>
-                        <option value="personal">🧬 PERSONAL</option>
+                        <option value="personal">📖 PERSONAL</option>
                     </select>
 
                     <select className="form-select form-select-sm retro-select" value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)}>
-                        <option value="todas">📅 TIEMPO: TODO EL HISTORIAL</option>
-                        <option value="ultimo-mes">📅 TIEMPO: ÚLTIMO MES</option>
-                        <option value="ultimos-6-meses">📅 TIEMPO: ÚLTIMOS 6 MESES</option>
-                        <option value="futuros-vencimientos">⏳ TIEMPO: PRÓXIMOS VENCIMIENTOS</option>
+                        <option value="todas">📅 TODO EL HISTORIAL</option>
+                        <option value="ultimo-mes">📅 ÚLTIMO MES</option>
+                        <option value="ultimos-6-meses">📅 ÚLTIMOS 6 MESES</option>
+                        <option value="futuros-vencimientos">⏳ PRÓXIMOS VENCIMIENTOS</option>
                     </select>
                 </div>
 
@@ -54,14 +54,14 @@ function TodoList({
             {/* SECCIÓN INFERIOR: Lista de tareas hacia abajo */}
             <div className="list-group">
                 {filteredTodos.length === 0 ? (
-                    <p className="text-center text-muted my-3">// NO_DATA_FOUND_WITH_CURRENT_FILTERS</p>
+                    <p className="text-center text-muted my-3">// DATA_NO_ENCONTRADA</p>
                 ) : (
                     filteredTodos.map((todo) => (
                         <TodoItem
                             key={todo.id}
                             todo={todo}
                             todos={todos}
-                            setTodos={setTodos} /* <--- ¡AGREGA ESTA LÍNEA DE AQUÍ! */
+                            setTodos={setTodos}
                             setSelectedTodoId={setSelectedTodoId}
                         />
                     ))
