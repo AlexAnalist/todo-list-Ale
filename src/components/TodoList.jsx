@@ -15,7 +15,7 @@ function TodoList({
             <div className="row g-3 border-bottom border-secondary pb-3">
                 {/* Izquierda: Selectores de Filtros */}
                 <div className="col-8 d-flex flex-column gap-2">
-                    <label className="text-muted small fw-bold">// PARÁMETROS_DE_FILTRADO</label>
+                    <label className="text-muted small fw-bold">// FILTROS</label>
                     <select className="form-select form-select-sm retro-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
                         <option value="todas">💻 ESTADO: TODAS</option>
                         <option value="completadas">✅ ESTADO: COMPLETADAS</option>
